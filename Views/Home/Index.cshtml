@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="jumbotron bg-white p-5 rounded shadow-sm">
+    <h1 class="display-4">Welcome to EventEase</h1>
+    <p class="lead">A venue booking management platform for booking specialists to manage venues, events, and bookings efficiently.</p>
+    <hr class="my-4">
+    <p>Use the navigation above to manage venues, events, and bookings.</p>
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Venues</h5>
+                    <p class="card-text">Browse and manage available venues.</p>
+                    <a asp-controller="Venues" asp-action="Index" class="btn btn-primary">View Venues</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Events</h5>
+                    <p class="card-text">Manage all upcoming events.</p>
+                    <a asp-controller="Events" asp-action="Index" class="btn btn-primary">View Events</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Bookings</h5>
+                    <p class="card-text">Search and manage all bookings.</p>
+                    <a asp-controller="Bookings" asp-action="Index" class="btn btn-primary">View Bookings</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

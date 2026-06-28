@@ -1,0 +1,61 @@
+@model EventEase.Models.Venue
+
+@{
+    ViewData["Title"] = "Add Venue";
+}
+
+<h2>Add New Venue</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div asp-validation-summary="All" class="alert alert-danger" style="display:none"></div>
+
+            <div class="mb-3">
+                <label asp-for="VenueName" class="form-label"></label>
+                <input asp-for="VenueName" class="form-control" />
+                <span asp-validation-for="VenueName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Location" class="form-label"></label>
+                <input asp-for="Location" class="form-control" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Capacity" class="form-label"></label>
+                <input asp-for="Capacity" class="form-control" />
+                <span asp-validation-for="Capacity" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Venue Image</label>
+                <input type="file" name="imageFile" class="form-control" accept="image/*" />
+                <small class="text-muted">Upload an image for this venue (optional)</small>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input asp-for="IsAvailable" class="form-check-input" />
+                <label asp-for="IsAvailable" class="form-check-label">Available for Bookings</label>
+            </div>
+
+            <button type="submit" class="btn btn-success">Create</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScripts");}
+    <script>
+        document.querySelector('[data-valmsg-summary]')?.closest('.alert')?.classList.remove('d-none');
+        document.addEventListener('DOMContentLoaded', function () {
+            var summary = document.querySelector('[data-valmsg-summary]');
+            if (summary && summary.querySelector('li')) {
+                summary.closest('.alert').style.display = 'block';
+            }
+        });
+    </script>
+}

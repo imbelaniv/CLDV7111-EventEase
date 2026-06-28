@@ -1,0 +1,21 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+## Publish output
+publish/
+publish-linux/
+publish-linux-flat.zip
+publish-linux.zip
+publish.zip
+
+## Secrets / local config
+appsettings.json
+appsettings.Development.json
+
+## OS
+.DS_Store
+Thumbs.db

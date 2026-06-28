@@ -1,0 +1,33 @@
+@model IEnumerable<EventEase.Models.Event>
+
+@{
+    ViewData["Title"] = "Events";
+}
+
+<h2>Events</h2>
+<p>
+    <a asp-action="Create" class="btn btn-success">+ Add New Event</a>
+</p>
+
+<div class="row">
+    @foreach (var ev in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <img src="@(ev.ImageUrl ?? "https://via.placeholder.com/400x300?text=Event")"
+                     class="card-img-top" alt="@ev.EventName" />
+                <div class="card-body">
+                    <h5 class="card-title">@ev.EventName</h5>
+                    <p class="card-text text-muted">@ev.EventDate.ToString("dd MMM yyyy")</p>
+                    <p class="card-text"><small>Venue: @ev.Venue?.VenueName</small></p>
+                    <span class="badge bg-info text-dark">@ev.EventType?.TypeName</span>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <a asp-action="Details" asp-route-id="@ev.EventId" class="btn btn-sm btn-outline-primary">Details</a>
+                    <a asp-action="Edit" asp-route-id="@ev.EventId" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@ev.EventId" class="btn btn-sm btn-outline-danger">Delete</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

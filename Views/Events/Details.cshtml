@@ -1,0 +1,36 @@
+@model EventEase.Models.Event
+
+@{
+    ViewData["Title"] = "Event Details";
+}
+
+<h2>Event Details</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <img src="@(Model.ImageUrl ?? "https://via.placeholder.com/400x300?text=Event")"
+             alt="@Model.EventName" class="img-fluid rounded shadow-sm" />
+    </div>
+    <div class="col-md-8">
+        <dl class="row">
+            <dt class="col-sm-4">Event Name</dt>
+            <dd class="col-sm-8">@Model.EventName</dd>
+
+            <dt class="col-sm-4">Date</dt>
+            <dd class="col-sm-8">@Model.EventDate.ToString("dd MMM yyyy")</dd>
+
+            <dt class="col-sm-4">Description</dt>
+            <dd class="col-sm-8">@Model.Description</dd>
+
+            <dt class="col-sm-4">Venue</dt>
+            <dd class="col-sm-8">@Model.Venue?.VenueName</dd>
+
+            <dt class="col-sm-4">Event Type</dt>
+            <dd class="col-sm-8">@Model.EventType?.TypeName</dd>
+        </dl>
+
+        <a asp-action="Edit" asp-route-id="@Model.EventId" class="btn btn-primary">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
